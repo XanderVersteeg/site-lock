@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Site Lock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <form id="lock-view" class="lock" hidden>
+    <img src="icons/icon128.png" alt="" width="72" height="72">
+    <h1>Site Lock</h1>
+    <p class="muted">Enter your password and how long to unlock.</p>
+    <input type="password" placeholder="Password" aria-label="Password" autocomplete="off">
+    <label class="duration">Unlock for
+      <input name="hours" type="text" inputmode="decimal" value="1" aria-label="Hours to stay unlocked" autocomplete="off" spellcheck="false">
+      hour(s)
+    </label>
+    <button type="submit" class="primary">Unlock</button>
+    <p class="error" role="alert"></p>
+  </form>
+
+  <main id="main-view" hidden>
+    <header>
+      <img src="icons/icon48.png" alt="" width="32" height="32">
+      <div>
+        <h1>Site Lock</h1>
+        <p id="status" class="status">Unlocked</p>
+      </div>
+      <button id="open-settings" type="button" class="icon-button" aria-label="Settings" title="Settings" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button id="lock-now" type="button" class="ghost">Lock now</button>
+    </header>
+
+    <section id="sites-panel">
+      <form id="add-form">
+        <input id="site-input" type="text" placeholder="example.com" aria-label="Website to lock" autocomplete="off" spellcheck="false">
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <button id="add-current" type="button" class="ghost wide" hidden></button>
+      <p id="add-error" class="error" role="alert"></p>
+
+      <h2>Locked websites <span id="count" class="badge">0</span></h2>
+      <ul id="site-list"></ul>
+      <p id="empty" class="muted empty">No websites yet. Add one above.</p>
+    </section>
+
+    <section id="settings-panel" hidden>
+      <div class="panel-title">
+        <button id="close-settings" type="button" class="ghost">← Back</button>
+        <h2>Settings</h2>
+      </div>
+
+      <form id="duration-form" class="setting">
+        <label for="default-hours" class="setting-name">Default unlock time</label>
+        <p class="hint">Pre-filled when unlocking, and used when the time is left empty.</p>
+        <div class="row">
+          <input id="default-hours" name="defaultHours" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          <span class="muted">hour(s)</span>
+          <button type="submit" class="primary small">Save</button>
+        </div>
+        <p id="duration-message" class="error" role="alert"></p>
+      </form>
+
+      <label class="setting toggle">
+        <span>
+          <span class="setting-name">Mute locked tabs</span>
+          <span class="hint">Silence sound from sites while they are locked.</span>
+        </span>
+        <input id="mute-locked" name="muteLockedTabs" type="checkbox">
+      </label>
+
+      <label class="setting toggle">
+        <span>
+          <span class="setting-name">Lock when all windows close</span>
+          <span class="hint">Also locks when Brave keeps running in the background.</span>
+        </span>
+        <input id="lock-on-close" name="lockOnClose" type="checkbox">
+      </label>
+      <p id="toggle-message" class="error" role="alert"></p>
+
+      <div class="setting">
+        <span class="setting-name">Password</span>
+        <button id="toggle-password" type="button" class="ghost wide" aria-expanded="false" aria-controls="password-form">Change password</button>
+        <form id="password-form" class="password-form" hidden>
+          <input name="current" type="password" placeholder="Current password" aria-label="Current password" autocomplete="off">
+          <input name="next" type="password" placeholder="New password" aria-label="New password" autocomplete="off">
+          <input name="confirm" type="password" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="off">
+          <button type="submit" class="primary">Save password</button>
+        </form>
+        <p id="password-message" class="error" role="alert"></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

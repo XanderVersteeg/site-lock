@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Site Lock",
+  "version": "1.1.0",
+  "description": "Password-lock chosen websites until you unlock them. Re-locks after the chosen time or when the browser is closed.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "scripting", "alarms"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Site Lock",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["unlock.html"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

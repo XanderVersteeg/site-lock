@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Site Lock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="embedded">
+  <form id="lock-view" class="lock">
+    <img src="icons/icon128.png" alt="" width="72" height="72">
+    <h1>Site Lock</h1>
+    <p class="muted">Enter your password and how long to unlock.</p>
+    <input type="password" placeholder="Password" aria-label="Password" autocomplete="off" autofocus>
+    <label class="duration">Unlock for
+      <input name="hours" type="text" inputmode="decimal" value="1" aria-label="Hours to stay unlocked" autocomplete="off" spellcheck="false">
+      hour(s)
+    </label>
+    <button type="submit" class="primary">Unlock</button>
+    <p class="error" role="alert"></p>
+  </form>
+  <script type="module" src="unlock.js"></script>
+</body>
+</html>
